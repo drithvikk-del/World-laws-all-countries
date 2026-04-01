@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laws of the World — All 195 Countries</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14; --surface: #13161d; --card: #181c25;
+    --border: rgba(255,255,255,0.07); --text: #e8e2d5;
+    --muted: #6b7280; --gold: #f0b429; --blue: #3b82f6;
+    --red: #ef4444; --orange: #f97316; --teal: #14b8a6; --green: #22c55e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'Libre Baskerville',serif; min-height:100vh; overflow-x:hidden; }
+  body::after {
+    content:''; position:fixed; inset:0;
+    background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+    pointer-events:none; z-index:999;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 32px; background:rgba(13,15,20,0.95);
+    border-bottom:1px solid var(--border);
+    position:sticky; top:0; z-index:200; backdrop-filter:blur(12px);
+  }
+  .nav-brand {
+    font-family:'DM Serif Display',serif; font-size:20px; color:var(--text);
+    text-decoration:none;
+  }
+  .nav-brand i { color:var(--gold); font-style:italic; }
+  .nav-links { display:flex; align-items:center; gap:24px; }
+  .nav-links a {
+    font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px;
+    text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color 0.2s;
+  }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-links a.active { color:var(--gold); }
+  .nav-avatar {
+    width:32px; height:32px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),#c0872a);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'DM Mono',monospace; font-size:13px; font-weight:500;
+    color:#000; text-decoration:none; flex-shrink:0;
+    transition:transform 0.2s;
+  }
+  .nav-avatar:hover { transform:scale(1.1); }
+
+  /* ── HEADER ── */
+  header {
+    padding:56px 32px 44px; text-align:center;
+    border-bottom:1px solid var(--border);
+    background:radial-gradient(ellipse at 50% -10%,rgba(240,180,41,0.09) 0%,transparent 60%);
+  }
+  .eyebrow {
+    font-family:'DM Mono',monospace; font-size:11px; letter-spacing:5px;
+    text-transform:uppercase; color:var(--gold); margin-bottom:16px;
+    opacity:0; animation:rise 0.7s ease forwards 0.1s;
+  }
+  h1 {
+    font-family:'DM Serif Display',serif; font-size:clamp(40px,7vw,84px);
+    line-height:1; font-weight:400; color:var(--text);
+    opacity:0; animation:rise 0.8s ease forwards 0.25s;
+  }
+  h1 i { color:var(--gold); font-style:italic; }
+  .subtitle {
+    margin-top:14px; font-size:16px; color:var(--muted); font-style:italic;
+    opacity:0; animation:rise 0.8s ease forwards 0.4s;
+  }
+  .header-stats {
+    display:flex; justify-content:center; gap:40px; margin-top:28px;
+    opacity:0; animation:rise 0.8s ease forwards 0.55s;
+  }
+  .stat-num { font-family:'DM Mono',monospace; font-size:26px; color:var(--gold); display:block; }
+  .stat-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+  @keyframes rise { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── CONTROLS ── */
+  .controls {
+    position:sticky; top:57px; z-index:100;
+    background:rgba(13,15,20,0.93); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    padding:12px 28px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .search-wrap { flex:1; min-width:180px; position:relative; }
+  .search-wrap input {
+    width:100%; background:var(--surface); border:1px solid var(--border);
+    border-radius:4px; padding:10px 14px 10px 36px;
+    font-family:'DM Mono',monospace; font-size:13px; color:var(--text); outline:none;
+    transition:border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color:var(--gold); }
+  .search-wrap input::placeholder { color:var(--muted); }
+  .search-icon { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:14px; }
+  .filters { display:flex; gap:7px; flex-wrap:wrap; }
+  .filter-btn {
+    font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px;
+    text-transform:uppercase; padding:7px 13px; border-radius:3px;
+    border:1px solid var(--border); background:none; color:var(--muted);
+    cursor:pointer; transition:all 0.18s; white-space:nowrap;
+  }
+  .filter-btn:hover { border-color:var(--gold); color:var(--gold); }
+  .filter-btn.active { background:var(--gold); color:#000; border-color:var(--gold); font-weight:500; }
+
+  /* ── REGION TABS ── */
+  .region-bar {
+    display:flex; gap:6px; flex-wrap:wrap; padding:10px 28px;
+    border-bottom:1px solid var(--border); background:rgba(13,15,20,0.6);
+  }
+  .region-btn {
+    font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px;
+    text-transform:uppercase; padding:5px 11px; border-radius:20px;
+    border:1px solid var(--border); background:none; color:var(--muted);
+    cursor:pointer; transition:all 0.18s;
+  }
+  .region-btn:hover { border-color:var(--teal); color:var(--teal); }
+  .region-btn.active { background:var(--teal); color:#000; border-color:var(--teal); }
+
+  /* ── RESULTS BAR ── */
+  .results-bar {
+    padding:10px 28px; font-family:'DM Mono',monospace; font-size:11px;
+    letter-spacing:2px; text-transform:uppercase; color:var(--muted);
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+
+  /* ── GRID ── */
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1px; background:var(--border); }
+
+  /* ── CARD ── */
+  .card {
+    background:var(--card); padding:24px 26px;
+    cursor:pointer; transition:background 0.2s; position:relative; overflow:hidden;
+  }
+  .card::before {
+    content:''; position:absolute; top:0; left:0;
+    width:3px; height:100%; background:var(--card-accent,var(--gold));
+    transform:scaleY(0); transform-origin:top; transition:transform 0.25s ease;
+  }
+  .card:hover { background:#1c2030; }
+  .card:hover::before { transform:scaleY(1); }
+  .card-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:12px; }
+  .card-flag-country { display:flex; align-items:center; gap:9px; }
+  .card-flag { font-size:26px; line-height:1; }
+  .card-country { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+  .severity-badge {
+    font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px;
+    text-transform:uppercase; padding:3px 9px; border-radius:20px; border:1px solid; white-space:nowrap;
+  }
+  .severity-strict { color:var(--red); border-color:rgba(239,68,68,0.3); background:rgba(239,68,68,0.08); }
+  .severity-moderate { color:var(--orange); border-color:rgba(249,115,22,0.3); background:rgba(249,115,22,0.08); }
+  .severity-unusual { color:var(--teal); border-color:rgba(20,184,166,0.3); background:rgba(20,184,166,0.08); }
+  .severity-notable { color:var(--blue); border-color:rgba(59,130,246,0.3); background:rgba(59,130,246,0.08); }
+  .card-title { font-family:'DM Serif Display',serif; font-size:20px; color:var(--text); margin-bottom:9px; line-height:1.25; }
+  .card-desc { font-size:13px; line-height:1.6; color:#9ca3af; margin-bottom:14px; }
+  .emergency-strip {
+    display:flex; align-items:center; gap:8px; margin-top:12px;
+    padding:8px 12px; border-radius:4px;
+    background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.2);
+  }
+  .emergency-icon { font-size:13px; }
+  .emergency-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+  .emergency-nums { font-family:'DM Mono',monospace; font-size:12px; color:#f87171; font-weight:500; margin-left:auto; letter-spacing:1px; }
+  .card-tags { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; }
+  .tag {
+    font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px;
+    text-transform:uppercase; padding:3px 8px; border-radius:2px;
+    background:rgba(255,255,255,0.04); color:var(--muted); border:1px solid var(--border);
+  }
+
+  /* ── MODAL ── */
+  .overlay {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.8); backdrop-filter:blur(6px);
+    z-index:500; align-items:center; justify-content:center; padding:20px;
+  }
+  .overlay.open { display:flex; }
+  .modal {
+    background:var(--card); border:1px solid var(--border);
+    max-width:660px; width:100%; max-height:88vh; overflow-y:auto;
+    border-radius:6px; animation:popIn 0.25s ease; position:relative;
+  }
+  @keyframes popIn { from{opacity:0;transform:scale(0.96) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+  .modal-head { padding:28px 32px 20px; border-bottom:1px solid var(--border); position:relative; }
+  .modal-meta { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .modal-flag { font-size:36px; }
+  .modal-country-badge { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+  .modal-title { font-family:'DM Serif Display',serif; font-size:30px; line-height:1.1; color:var(--text); }
+  .modal-severity { margin-top:11px; }
+  .modal-close {
+    position:absolute; top:16px; right:16px;
+    background:var(--surface); border:1px solid var(--border);
+    color:var(--muted); width:30px; height:30px; border-radius:50%;
+    cursor:pointer; font-size:14px; display:flex; align-items:center; justify-content:center; transition:all 0.2s;
+  }
+  .modal-close:hover { color:var(--text); border-color:var(--muted); }
+  .modal-body { padding:24px 32px 32px; }
+  .modal-section { margin-bottom:22px; }
+  .modal-section h3 { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:9px; }
+  .modal-section p { font-size:15px; line-height:1.75; color:#c9bfaf; }
+  .penalty-box {
+    background:rgba(239,68,68,0.07); border:1px solid rgba(239,68,68,0.2);
+    border-radius:4px; padding:13px 16px; display:flex; align-items:flex-start; gap:11px; margin-top:7px;
+  }
+  .penalty-icon { font-size:18px; flex-shrink:0; }
+  .penalty-text { font-size:14px; color:#f87171; line-height:1.5; font-family:'DM Mono',monospace; }
+  .fact-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:9px; }
+  .fact-item { background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:3px; padding:11px 13px; }
+  .fact-key { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .fact-val { font-size:14px; color:var(--text); }
+  .modal-emergency {
+    background:rgba(239,68,68,0.07); border:1px solid rgba(239,68,68,0.25);
+    border-radius:6px; padding:16px 20px; margin-top:14px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .modal-emergency-icon { font-size:26px; flex-shrink:0; }
+  .modal-emergency-title { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:4px; text-transform:uppercase; color:#f87171; margin-bottom:8px; }
+  .modal-emergency-numbers { display:flex; flex-wrap:wrap; gap:8px; }
+  .modal-emergency-num {
+    font-family:'DM Mono',monospace; font-size:15px; font-weight:500;
+    color:#f87171; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3);
+    padding:4px 14px; border-radius:4px; text-align:center;
+  }
+  .modal-emergency-num small { font-size:9px; color:var(--muted); display:block; letter-spacing:1px; margin-top:2px; }
+  .modal-ai-loading { padding:40px; text-align:center; }
+  .modal-ai-loading p { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-top:16px; }
+  .ai-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); animation:pulse 1s infinite; display:inline-block; margin:0 3px; }
+  .ai-dot:nth-child(2){animation-delay:0.2s} .ai-dot:nth-child(3){animation-delay:0.4s}
+  @keyframes pulse { 0%,100%{opacity:0.2} 50%{opacity:1} }
+
+  .empty { padding:80px 32px; text-align:center; color:var(--muted); font-family:'DM Mono',monospace; font-size:12px; letter-spacing:3px; text-transform:uppercase; grid-column:1/-1; }
+
+  footer { text-align:center; padding:32px; border-top:1px solid var(--border); font-family:'DM Mono',monospace; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+  footer span { color:var(--gold); }
+  ::-webkit-scrollbar { width:5px; }
+  ::-webkit-scrollbar-track { background:var(--bg); }
+  ::-webkit-scrollbar-thumb { background:#2a2d38; border-radius:3px; }
+  ::-webkit-scrollbar-thumb:hover { background:var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/index" class="nav-brand">⚖ Laws of <i>the World</i></a>
+  <div class="nav-links">
+    <a href="/index" class="active">Home</a>
+    <a href="/profile">Profile</a>
+    <a href="/logout">Logout</a>
+    <a href="/profile" class="nav-avatar">{{ name[0] | upper }}</a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <div class="eyebrow">⚖ AI-Powered Global Legal Encyclopedia</div>
+  <h1>Laws of <i>the World</i></h1>
+  <p class="subtitle">Notable rules, laws & regulations from all 195 countries — click any card for AI details</p>
+  <div class="header-stats">
+    <div class="stat"><span class="stat-num">195</span><span class="stat-label">Countries</span></div>
+    <div class="stat"><span class="stat-num">8</span><span class="stat-label">Regions</span></div>
+    <div class="stat"><span class="stat-num">AI</span><span class="stat-label">Powered</span></div>
+  </div>
+</header>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search any country…">
+  </div>
+  <div class="filters" id="filterBtns">
+    <button class="filter-btn active" data-sev="all">All</button>
+    <button class="filter-btn" data-sev="strict">🔴 Strict</button>
+    <button class="filter-btn" data-sev="notable">🔵 Notable</button>
+    <button class="filter-btn" data-sev="unusual">🩵 Unusual</button>
+    <button class="filter-btn" data-sev="moderate">🟠 Moderate</button>
+  </div>
+</div>
+
+<!-- REGION TABS -->
+<div class="region-bar">
+  <button class="region-btn active" data-region="all">🌍 All Regions</button>
+  <button class="region-btn" data-region="Africa">🌍 Africa</button>
+  <button class="region-btn" data-region="Asia">🌏 Asia</button>
+  <button class="region-btn" data-region="Europe">🌍 Europe</button>
+  <button class="region-btn" data-region="North America">🌎 N. America</button>
+  <button class="region-btn" data-region="South America">🌎 S. America</button>
+  <button class="region-btn" data-region="Oceania">🌊 Oceania</button>
+  <button class="region-btn" data-region="Middle East">🕌 Middle East</button>
+  <button class="region-btn" data-region="Caribbean">🏝 Caribbean</button>
+</div>
+
+<div class="results-bar">
+  <span id="resultsBar">Loading…</span>
+  <span style="color:var(--teal);font-size:10px;">CLICK ANY CARD FOR AI DETAILS</span>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-meta">
+        <span class="modal-flag" id="mFlag"></span>
+        <span class="modal-country-badge" id="mCountry"></span>
+      </div>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-severity" id="mSeverity"></div>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<footer><span>⚖</span> Laws of the World · AI-Powered · For educational purposes only <span>⚖</span></footer>
+
+<script>
+const countries = [
+  // AFRICA
+  {country:"Algeria",flag:"🇩🇿",region:"Africa",severity:"strict",cat:"social",title:"Emergency Law & Press Restrictions",short:"Algeria's post-independence legal system blends French civil law with Islamic principles; strict controls on the press and public assembly remain in force."},
+  {country:"Angola",flag:"🇦🇴",region:"Africa",severity:"moderate",cat:"social",title:"Post-Civil War Legal Reforms",short:"Angola has overhauled its Soviet-era laws since 2002, but corruption, limited press freedom, and restrictions on NGOs remain notable concerns."},
+  {country:"Benin",flag:"🇧🇯",region:"Africa",severity:"notable",cat:"social",title:"Voodoo is an Official Religion",short:"Benin legally recognises Voodoo (Vodun) as an official religion alongside Christianity and Islam — the only country in the world to do so."},
+  {country:"Botswana",flag:"🇧🇼",region:"Africa",severity:"notable",cat:"social",title:"Death Penalty Retained",short:"Botswana is one of the few African democracies that retains and actively uses the death penalty, carrying out executions by hanging."},
+  {country:"Burkina Faso",flag:"🇧🇫",region:"Africa",severity:"strict",cat:"social",title:"Military Junta Rule",short:"Since the 2022 coup, Burkina Faso is governed by a military junta that has suspended the constitution, expelled French forces, and restricted the press."},
+  {country:"Burundi",flag:"🇧🇮",region:"Africa",severity:"strict",cat:"social",title:"Authoritarian Press & Assembly Laws",short:"Burundi has some of Central Africa's most restrictive laws on press freedom and public assembly, with journalists regularly imprisoned."},
+  {country:"Cabo Verde",flag:"🇨🇻",region:"Africa",severity:"notable",cat:"social",title:"Progressive Drug Decriminalisation",short:"Cabo Verde decriminalised personal drug use and is considered one of the more legally progressive nations in West Africa."},
+  {country:"Cameroon",flag:"🇨🇲",region:"Africa",severity:"strict",cat:"social",title:"Anglophone Crisis & Emergency Laws",short:"Cameroon enforces emergency laws in its Anglophone regions amid ongoing civil conflict, with severe restrictions on movement and assembly."},
+  {country:"Central African Republic",flag:"🇨🇫",region:"Africa",severity:"strict",cat:"social",title:"Conflict-Zone Legal Vacuum",short:"Years of civil war have left the CAR with one of the world's weakest rule-of-law environments, with armed groups operating outside any legal framework."},
+  {country:"Chad",flag:"🇹🇩",region:"Africa",severity:"strict",cat:"social",title:"Military Transitional Government",short:"Chad is governed by a military-led transitional council following the 2021 coup; civil liberties are severely curtailed and political opposition is banned."},
+  {country:"Comoros",flag:"🇰🇲",region:"Africa",severity:"notable",cat:"religion",title:"Islam as State Religion",short:"The Comoros constitution makes Islam the state religion; the legal system incorporates elements of Islamic law alongside French civil law."},
+  {country:"Democratic Republic of the Congo",flag:"🇨🇩",region:"Africa",severity:"strict",cat:"social",title:"Criminal Defamation & Press Laws",short:"The DRC retains criminal defamation laws frequently used against journalists, and conflict zones in the east operate under de facto martial law."},
+  {country:"Republic of the Congo",flag:"🇨🇬",region:"Africa",severity:"strict",cat:"social",title:"Presidential Emergency Powers",short:"Congo-Brazzaville grants the president extensive emergency powers; the constitution was rewritten in 2015 to allow President Sassou Nguesso to continue in office."},
+  {country:"Djibouti",flag:"🇩🇯",region:"Africa",severity:"strict",cat:"social",title:"Single-Party Dominance & Press Control",short:"Djibouti's ruling party has dominated politics for decades; independent media is virtually absent and opposition activities are heavily restricted."},
+  {country:"Egypt",flag:"🇪🇬",region:"Africa",severity:"strict",cat:"social",title:"Emergency Law & Mass Surveillance",short:"Egypt has been under near-continuous emergency law since 2017; thousands of political prisoners are held, and internet and social media are heavily monitored."},
+  {country:"Equatorial Guinea",flag:"🇬🇶",region:"Africa",severity:"strict",cat:"social",title:"Presidential Kleptocracy Laws",short:"Equatorial Guinea is effectively a family dictatorship; laws serve to protect the ruling family's wealth with virtually no independent judiciary."},
+  {country:"Eritrea",flag:"🇪🇷",region:"Africa",severity:"strict",cat:"social",title:"Indefinite National Service",short:"Eritrea's indefinite national military service — lasting up to 20+ years for $30/month — has been described by the UN as a form of enslavement."},
+  {country:"Eswatini",flag:"🇸🇿",region:"Africa",severity:"strict",cat:"social",title:"Political Parties Banned Since 1973",short:"Eswatini (formerly Swaziland) is Africa's last absolute monarchy — political parties have been banned since 1973 under King Sobhuza II's decree."},
+  {country:"Ethiopia",flag:"🇪🇹",region:"Africa",severity:"notable",cat:"tech",title:"Internet Shutdown Powers",short:"Ethiopia has some of the world's most frequent internet shutdowns, used during conflicts and even school exams — with no judicial oversight required."},
+  {country:"Gabon",flag:"🇬🇦",region:"Africa",severity:"strict",cat:"social",title:"Military Coup Governance",short:"Gabon's military seized power in August 2023 following disputed elections; the constitution was suspended and the transitional junta rules by decree."},
+  {country:"Gambia",flag:"🇬🇲",region:"Africa",severity:"notable",cat:"social",title:"FGM Ban & Human Rights Reversal",short:"The Gambia banned female genital mutilation in 2015 but parliament voted to repeal the ban in 2024, sparking international condemnation."},
+  {country:"Ghana",flag:"🇬🇭",region:"Africa",severity:"notable",cat:"social",title:"Anti-LGBTQ Bill 2024",short:"Ghana's parliament passed one of the world's harshest anti-LGBTQ bills in 2024, criminalising identification as LGBTQ+ with up to 3 years in prison."},
+  {country:"Guinea",flag:"🇬🇳",region:"Africa",severity:"strict",cat:"social",title:"Military Junta Rule",short:"Guinea has been under military rule since the 2021 coup; the constitution was suspended and political parties are banned from public activities."},
+  {country:"Guinea-Bissau",flag:"🇬🇼",region:"Africa",severity:"notable",cat:"social",title:"Drug Trafficking Hub Laws",short:"Guinea-Bissau has been described as Africa's first narco-state; weak legal institutions mean drug trafficking laws are rarely enforced against major networks."},
+  {country:"Ivory Coast",flag:"🇨🇮",region:"Africa",severity:"notable",cat:"social",title:"Press Freedom & Opposition Laws",short:"Côte d'Ivoire retains laws that criminalize press criticism of the government and restrict political opposition activities."},
+  {country:"Kenya",flag:"🇰🇪",region:"Africa",severity:"strict",cat:"environment",title:"Plastic Bag Ban",short:"Kenya has one of the world's toughest plastic bag bans — carrying one can result in 4 years in prison or a $40,000 fine."},
+  {country:"Lesotho",flag:"🇱🇸",region:"Africa",severity:"notable",cat:"social",title:"Constitutional Monarchy Laws",short:"Lesotho is a constitutional monarchy where the king reigns but does not rule; political instability has frequently tested the legal order."},
+  {country:"Liberia",flag:"🇱🇷",region:"Africa",severity:"notable",cat:"social",title:"Land Rights & Post-War Legal Reforms",short:"Liberia is rebuilding its legal system after two devastating civil wars; land rights reform is a critical and contested area of law."},
+  {country:"Libya",flag:"🇱🇾",region:"Africa",severity:"strict",cat:"social",title:"Fragmented Legal System Post-Gaddafi",short:"Libya has two competing governments and no unified legal system since 2011; militias operate outside any law in large parts of the country."},
+  {country:"Madagascar",flag:"🇲🇬",region:"Africa",severity:"notable",cat:"unusual",title:"Fady — Cultural Taboo Laws",short:"Many Malagasy communities observe fady (taboos), some incorporated into local customary law, restricting activities near specific sacred places."},
+  {country:"Malawi",flag:"🇲🇼",region:"Africa",severity:"notable",cat:"unusual",title:"Witchcraft Act",short:"Malawi's Witchcraft Act (still active) makes it illegal to claim you are a witch, accuse others of witchcraft, or use witch-finding practices."},
+  {country:"Mali",flag:"🇲🇱",region:"Africa",severity:"strict",cat:"social",title:"Military Junta — Transition Laws",short:"Mali has been under military governance since 2021; French forces were expelled, the constitution suspended, and a junta-friendly constitution drafted in 2023."},
+  {country:"Mauritania",flag:"🇲🇷",region:"Africa",severity:"strict",cat:"religion",title:"Apostasy Death Penalty",short:"Mauritania's law prescribes the death penalty for apostasy (leaving Islam) and blasphemy — though no modern execution has been carried out."},
+  {country:"Mauritius",flag:"🇲🇺",region:"Africa",severity:"notable",cat:"social",title:"Sodomy Law Still on Books",short:"Mauritius retains a colonial-era sodomy law (though rarely enforced) and has resisted pressure to decriminalise same-sex relations."},
+  {country:"Morocco",flag:"🇲🇦",region:"Africa",severity:"strict",cat:"social",title:"Blasphemy & Same-Sex Laws",short:"Morocco criminalises sex outside marriage, same-sex relations (up to 3 years), and attacks on Islam — all enforced under the Penal Code."},
+  {country:"Mozambique",flag:"🇲🇿",region:"Africa",severity:"notable",cat:"social",title:"Post-Election Crisis Laws",short:"Mozambique saw violent post-election unrest in 2024; emergency powers were invoked and internet shutdowns imposed during the crisis."},
+  {country:"Namibia",flag:"🇳🇦",region:"Africa",severity:"notable",cat:"social",title:"Colonial Sodomy Laws Struck Down",short:"Namibia's Supreme Court struck down colonial-era anti-sodomy laws in 2023, a landmark ruling for LGBTQ+ rights in southern Africa."},
+  {country:"Niger",flag:"🇳🇪",region:"Africa",severity:"strict",cat:"social",title:"Military Coup Governance",short:"Niger has been under military rule since the 2023 coup; French and US troops were expelled, the constitution suspended, and civil liberties curtailed."},
+  {country:"Nigeria",flag:"🇳🇬",region:"Africa",severity:"strict",cat:"social",title:"Sharia Law in Northern States",short:"12 of Nigeria's northern states apply Sharia criminal law, providing for punishments including amputation and stoning — creating a dual legal system."},
+  {country:"Rwanda",flag:"🇷🇼",region:"Africa",severity:"strict",cat:"social",title:"Genocide Ideology Law",short:"Rwanda's Genocide Ideology Law criminalises speech that could promote ethnic division — used both against genuine hate speech and political opposition."},
+  {country:"São Tomé and Príncipe",flag:"🇸🇹",region:"Africa",severity:"notable",cat:"social",title:"Progressive Democratic Laws",short:"São Tomé is one of Africa's most stable democracies; it decriminalised abortion in 2012 and has no death penalty."},
+  {country:"Senegal",flag:"🇸🇳",region:"Africa",severity:"notable",cat:"social",title:"Same-Sex Criminalisation",short:"Senegal criminalises same-sex relations with up to 5 years in prison; enforcement has intensified in recent years."},
+  {country:"Sierra Leone",flag:"🇸🇱",region:"Africa",severity:"notable",cat:"social",title:"FGM Debate & Abortion Reform",short:"Sierra Leone legalised abortion in 2023 (one of Africa's most liberal laws) but continues to struggle with banning FGM."},
+  {country:"Somalia",flag:"🇸🇴",region:"Africa",severity:"strict",cat:"religion",title:"Sharia as Supreme Law",short:"Somalia's constitution designates Islamic Sharia as the supreme law; in areas controlled by Al-Shabaab, strict Sharia is enforced."},
+  {country:"South Africa",flag:"🇿🇦",region:"Africa",severity:"notable",cat:"environment",title:"Constitutional Right to Environment",short:"South Africa's 1996 constitution gives every citizen the right to a healthy environment — one of the world's strongest environmental rights provisions."},
+  {country:"South Sudan",flag:"🇸🇸",region:"Africa",severity:"strict",cat:"social",title:"Conflict-Zone Legal Collapse",short:"South Sudan's civil war has left a legal vacuum in much of the country; customary law governs most disputes in rural areas."},
+  {country:"Sudan",flag:"🇸🇩",region:"Africa",severity:"strict",cat:"religion",title:"Sharia & Conflict Laws",short:"Sudan's ongoing civil war (since 2023) has collapsed institutional law in large parts of the country; Islamic law governs personal matters under the constitution."},
+  {country:"Tanzania",flag:"🇹🇿",region:"Africa",severity:"strict",cat:"social",title:"Anti-LGBTQ Laws & Press Restrictions",short:"Tanzania criminalises same-sex relations with up to 30 years in prison and has some of East Africa's most restrictive press freedom laws."},
+  {country:"Togo",flag:"🇹🇬",region:"Africa",severity:"notable",cat:"social",title:"Presidential Term Limit Changes",short:"Togo's ruling family has governed since 1967; constitutional changes in 2024 shifted to a parliamentary system allowing the president to effectively remain in power."},
+  {country:"Tunisia",flag:"🇹🇳",region:"Africa",severity:"strict",cat:"social",title:"Presidential Power Consolidation",short:"President Saied dissolved parliament in 2021 and wrote a new constitution in 2022 concentrating power; free speech laws have tightened significantly."},
+  {country:"Uganda",flag:"🇺🇬",region:"Africa",severity:"strict",cat:"social",title:"Anti-Homosexuality Act 2023",short:"Uganda's 2023 law imposes the death penalty for 'aggravated homosexuality' — one of the world's harshest anti-LGBTQ laws."},
+  {country:"Zambia",flag:"🇿🇲",region:"Africa",severity:"notable",cat:"social",title:"Defamation & Cyber Laws",short:"Zambia's Cyber Security and Cyber Crimes Act has been used to prosecute citizens for social media posts critical of the government."},
+  {country:"Zimbabwe",flag:"🇿🇼",region:"Africa",severity:"notable",cat:"social",title:"Insulting the President Law",short:"Section 33 of Zimbabwe's Criminal Law Code makes insulting the President a criminal offence — applied to WhatsApp messages and social media posts."},
+  // ASIA
+  {country:"Afghanistan",flag:"🇦🇫",region:"Asia",severity:"strict",cat:"social",title:"Taliban Law — Education & Rights Bans",short:"Since 2021, girls above grade 6 are banned from education, women are banned from most employment, and music is prohibited under Taliban governance."},
+  {country:"Armenia",flag:"🇦🇲",region:"Asia",severity:"notable",cat:"social",title:"Post-War Territorial Law Changes",short:"Following the 2020 Nagorno-Karabakh war, Armenia is undergoing significant legal transitions; the country has decriminalised defamation and improved press freedom."},
+  {country:"Azerbaijan",flag:"🇦🇿",region:"Asia",severity:"strict",cat:"social",title:"Political Opposition & Press Crackdown",short:"Azerbaijan detains journalists and opposition figures under broad anti-state laws; Nagorno-Karabakh was forcibly reintegrated in 2023."},
+  {country:"Bahrain",flag:"🇧🇭",region:"Asia",severity:"strict",cat:"social",title:"Protest & Dissent Laws",short:"After the 2011 Arab Spring crackdown, Bahrain passed sweeping anti-protest laws; hundreds of political prisoners remain detained."},
+  {country:"Bangladesh",flag:"🇧🇩",region:"Asia",severity:"notable",cat:"tech",title:"Digital Security Act",short:"Bangladesh's Digital Security Act has been used to imprison hundreds of journalists, bloggers, and opposition figures for online content since 2018."},
+  {country:"Bhutan",flag:"🇧🇹",region:"Asia",severity:"notable",cat:"environment",title:"Tobacco Complete Sales Ban",short:"Bhutan was the first country to completely ban tobacco sales nationwide — carrying one requires paying a 100% import tax and keeping your receipt."},
+  {country:"Brunei",flag:"🇧🇳",region:"Asia",severity:"strict",cat:"religion",title:"Sharia Penal Code",short:"Brunei introduced Sharia criminal law in 2014 (fully implemented 2019), providing for stoning to death for adultery and amputation for theft."},
+  {country:"Cambodia",flag:"🇰🇭",region:"Asia",severity:"strict",cat:"social",title:"Hun Sen Dynasty Laws",short:"Cambodia has been governed by Hun Sen and now his son for decades; opposition parties were dissolved by court order and press freedom is near-zero."},
+  {country:"China",flag:"🇨🇳",region:"Asia",severity:"strict",cat:"tech",title:"Social Credit & Internet Control",short:"China's Great Firewall blocks thousands of websites; the social credit system restricts travel and finance for blacklisted citizens."},
+  {country:"India",flag:"🇮🇳",region:"Asia",severity:"notable",cat:"environment",title:"Single-Use Plastics Ban",short:"India banned 19 categories of single-use plastics in 2022 with fines up to ₹1 lakh and 5 years in prison."},
+  {country:"Indonesia",flag:"🇮🇩",region:"Asia",severity:"strict",cat:"social",title:"New Criminal Code 2026",short:"Indonesia's 2022 Criminal Code (effective 2026) criminalises sex outside marriage for all — including tourists — and expands blasphemy offences."},
+  {country:"Iran",flag:"🇮🇷",region:"Asia",severity:"strict",cat:"social",title:"Mandatory Hijab & Morality Laws",short:"Iranian law requires all women — including tourists — to wear a hijab in public; the 2023 law introduced up to 10 years in prison for violations."},
+  {country:"Iraq",flag:"🇮🇶",region:"Asia",severity:"strict",cat:"religion",title:"Islamic Law & Sectarian Courts",short:"Iraq's constitution enshrines Islam as a source of legislation; personal status law is governed by religious courts."},
+  {country:"Japan",flag:"🇯🇵",region:"Asia",severity:"strict",cat:"social",title:"Strict Drug Prohibition",short:"Japan bans Adderall, most CBD products, and even legally-prescribed foreign medications — foreigners have been arrested for bringing prescribed drugs."},
+  {country:"Jordan",flag:"🇯🇴",region:"Asia",severity:"notable",cat:"social",title:"Cybercrime & Press Laws",short:"Jordan's Cybercrime Law criminalises online content deemed harmful to national unity; journalists and activists are regularly prosecuted."},
+  {country:"Kazakhstan",flag:"🇰🇿",region:"Asia",severity:"strict",cat:"social",title:"Post-Protest Crackdown Laws",short:"Following the 2022 uprising, Kazakhstan passed new laws expanding security forces' powers and restricting public assembly and online speech."},
+  {country:"Kuwait",flag:"🇰🇼",region:"Asia",severity:"strict",cat:"social",title:"Cybercrime & Morality Laws",short:"Kuwait criminalises same-sex relations (up to 7 years), online criticism of the ruler, and has strict alcohol prohibition for citizens."},
+  {country:"Kyrgyzstan",flag:"🇰🇬",region:"Asia",severity:"notable",cat:"social",title:"Anti-LGBTQ Propaganda Law",short:"Kyrgyzstan passed a Russian-style anti-LGBTQ propaganda law in 2023, banning positive portrayals of same-sex relationships in media."},
+  {country:"Laos",flag:"🇱🇦",region:"Asia",severity:"strict",cat:"social",title:"Single-Party Communist Control",short:"Laos is a one-party communist state; all media is state-controlled, political opposition is illegal, and internet censorship is extensive."},
+  {country:"Lebanon",flag:"🇱🇧",region:"Asia",severity:"notable",cat:"social",title:"Sectarian Power-Sharing Law",short:"Lebanon's 1943 National Pact legally divides political power among religious sects — creating a system that has fuelled political deadlock and corruption."},
+  {country:"Malaysia",flag:"🇲🇾",region:"Asia",severity:"strict",cat:"religion",title:"Dual Civil & Sharia Courts",short:"Malaysia runs two parallel legal systems — civil courts for non-Muslims and Sharia courts for Muslims, with apostasy a criminal offence."},
+  {country:"Maldives",flag:"🇲🇻",region:"Asia",severity:"strict",cat:"religion",title:"Non-Muslims Cannot Be Citizens",short:"The Maldives constitution ties citizenship to Islam — only Muslims can be Maldivian citizens."},
+  {country:"Mongolia",flag:"🇲🇳",region:"Asia",severity:"notable",cat:"unusual",title:"Livestock Laws — Animals are Legal Wealth",short:"Mongolia's legal system formally recognises livestock as a primary form of wealth; herder rights and animal ownership laws are uniquely codified."},
+  {country:"Myanmar",flag:"🇲🇲",region:"Asia",severity:"strict",cat:"social",title:"Military Junta & Protest Laws",short:"Since the 2021 coup, protests carry up to 20 years in prison; the death penalty was reintroduced and carried out in 2022."},
+  {country:"Nepal",flag:"🇳🇵",region:"Asia",severity:"notable",cat:"social",title:"Caste Discrimination Law",short:"Nepal's Caste-Based Discrimination and Untouchability Act (2011) outlaws caste discrimination, though enforcement in rural areas remains deeply challenging."},
+  {country:"North Korea",flag:"🇰🇵",region:"Asia",severity:"strict",cat:"social",title:"Comprehensive State Control System",short:"The Ten Principles demand absolute loyalty to the Kim family; foreign media carries the death penalty; three generations of families can be jailed for one person's offence."},
+  {country:"Oman",flag:"🇴🇲",region:"Asia",severity:"strict",cat:"social",title:"Cybercrime & Assembly Laws",short:"Oman's cybercrime laws carry up to 3 years for online content deemed disruptive; public gatherings without permits are illegal."},
+  {country:"Pakistan",flag:"🇵🇰",region:"Asia",severity:"strict",cat:"religion",title:"Blasphemy Laws",short:"Pakistan's blasphemy laws carry the death penalty for insulting the Prophet Muhammad — accusations alone have triggered mob killings."},
+  {country:"Philippines",flag:"🇵🇭",region:"Asia",severity:"notable",cat:"social",title:"No Divorce Law",short:"The Philippines is one of only two countries where divorce is completely illegal — annulments cost thousands and take years."},
+  {country:"Qatar",flag:"🇶🇦",region:"Asia",severity:"strict",cat:"social",title:"Alcohol, Dress & LGBTQ+ Laws",short:"Qatar bans public alcohol, criminalises same-sex relations with up to 7 years in prison, and prohibits cohabitation outside marriage."},
+  {country:"Saudi Arabia",flag:"🇸🇦",region:"Asia",severity:"strict",cat:"religion",title:"Islamic Law & Dress Codes",short:"Saudi Arabia enforces Islamic Sharia; alcohol is completely banned, and public behaviour laws are strictly enforced."},
+  {country:"Singapore",flag:"🇸🇬",region:"Asia",severity:"strict",cat:"food",title:"Chewing Gum Ban",short:"Importing or selling chewing gum is illegal in Singapore; fines reach S$100,000 and 2 years in prison."},
+  {country:"South Korea",flag:"🇰🇷",region:"Asia",severity:"notable",cat:"tech",title:"Gaming Shutdown & Defamation Laws",short:"South Korea's defamation laws are unusually strict — truth is not always a defence. The country also pioneered the world's first gaming curfew for minors."},
+  {country:"Sri Lanka",flag:"🇱🇰",region:"Asia",severity:"notable",cat:"social",title:"Colonial-Era Sodomy Laws",short:"Sri Lanka retains British colonial-era laws criminalising same-sex relations with up to 10 years in prison."},
+  {country:"Syria",flag:"🇸🇾",region:"Asia",severity:"strict",cat:"social",title:"Post-Assad Transitional Law",short:"Following the fall of Assad in December 2024, Syria is under transitional governance; laws are in flux as new authorities negotiate a new legal order."},
+  {country:"Taiwan",flag:"🇹🇼",region:"Asia",severity:"notable",cat:"social",title:"First in Asia to Legalise Same-Sex Marriage",short:"Taiwan legalised same-sex marriage in 2019, becoming the first jurisdiction in Asia to do so — a landmark Constitutional Court ruling."},
+  {country:"Tajikistan",flag:"🇹🇯",region:"Asia",severity:"strict",cat:"social",title:"Presidential Cult & Opposition Ban",short:"Tajikistan is effectively a family dictatorship; the main opposition party is banned as 'terrorist' and all media is state-controlled."},
+  {country:"Thailand",flag:"🇹🇭",region:"Asia",severity:"strict",cat:"religion",title:"Lèse-Majesté — Up to 15 Years per Count",short:"Thailand's royal defamation law carries up to 15 years per count; anyone can file a complaint, including about social media posts."},
+  {country:"Timor-Leste",flag:"🇹🇱",region:"Asia",severity:"notable",cat:"social",title:"Customary Law & Tara Bandu",short:"Timor-Leste formally recognises tara bandu, traditional Timorese customary law, alongside the civil legal system."},
+  {country:"Turkmenistan",flag:"🇹🇲",region:"Asia",severity:"strict",cat:"unusual",title:"Banned: Black Cars, Opera & Ballet",short:"Turkmenistan's former dictator banned black cars, opera, ballet, and recorded music; personality-cult style governance continues today."},
+  {country:"Uzbekistan",flag:"🇺🇿",region:"Asia",severity:"strict",cat:"social",title:"Press & Assembly Restrictions",short:"Uzbekistan has liberalised somewhat since 2016 but retains strict controls on political opposition, media, and religious practice."},
+  {country:"Vietnam",flag:"🇻🇳",region:"Asia",severity:"strict",cat:"tech",title:"Cybersecurity Law & Press Control",short:"Vietnam's 2019 Cybersecurity Law requires foreign tech companies to store Vietnamese user data locally and remove content on government request."},
+  {country:"Yemen",flag:"🇾🇪",region:"Asia",severity:"strict",cat:"social",title:"Civil War Legal Collapse",short:"Yemen's ongoing civil war has created a fragmented legal system; Houthi-controlled areas enforce strict Islamic law."},
+  // EUROPE
+  {country:"Albania",flag:"🇦🇱",region:"Europe",severity:"notable",cat:"social",title:"Anti-Corruption Legal Reforms",short:"Albania has undergone EU-mandated justice reform, vetting hundreds of judges and prosecutors; cannabis was legalised for medicinal purposes in 2023."},
+  {country:"Andorra",flag:"🇦🇩",region:"Europe",severity:"notable",cat:"unusual",title:"Abortion Only Legalised in 2023",short:"Andorra was the last country in Europe to criminalise abortion; it finally legalised it in 2023 after decades of pressure."},
+  {country:"Austria",flag:"🇦🇹",region:"Europe",severity:"notable",cat:"social",title:"Holocaust Denial — Up to 20 Years",short:"Austria's Verbotsgesetz makes Holocaust denial a criminal offence punishable by up to 20 years in prison."},
+  {country:"Belarus",flag:"🇧🇾",region:"Europe",severity:"strict",cat:"social",title:"Europe's Last Dictatorship",short:"Belarus is the only European country to retain the death penalty; Lukashenko's regime has imprisoned 35,000+ protesters since 2020."},
+  {country:"Belgium",flag:"🇧🇪",region:"Europe",severity:"notable",cat:"social",title:"Euthanasia for Minors",short:"Belgium extended euthanasia to minors in 2014 with no age limit — the only country alongside the Netherlands to do so."},
+  {country:"Bosnia and Herzegovina",flag:"🇧🇦",region:"Europe",severity:"notable",cat:"social",title:"Dayton Agreement Constitutional Law",short:"Bosnia's constitution is embedded in a 1995 peace agreement, creating a system of ethnic representation that has paralysed governance for 30 years."},
+  {country:"Bulgaria",flag:"🇧🇬",region:"Europe",severity:"notable",cat:"social",title:"Anti-Corruption & Organised Crime Laws",short:"Bulgaria has faced sustained EU pressure over rule of law; organised crime influence on the judiciary prompted the EU's longest-running infringement proceedings."},
+  {country:"Croatia",flag:"🇭🇷",region:"Europe",severity:"notable",cat:"social",title:"EU Accession Legal Reforms",short:"Croatia joined the EU in 2013 and Schengen in 2023; it has largely aligned its laws with EU standards."},
+  {country:"Cyprus",flag:"🇨🇾",region:"Europe",severity:"notable",cat:"social",title:"Divided Island — Two Legal Systems",short:"Cyprus is effectively divided; the Turkish Republic of Northern Cyprus (recognised only by Turkey) operates a separate legal system."},
+  {country:"Czech Republic",flag:"🇨🇿",region:"Europe",severity:"notable",cat:"social",title:"Drug Decriminalisation",short:"The Czech Republic decriminalised possession of small amounts of drugs including cannabis, cocaine, and heroin for personal use."},
+  {country:"Denmark",flag:"🇩🇰",region:"Europe",severity:"notable",cat:"unusual",title:"Baby Name Approval Law",short:"Danish parents must choose from ~7,000 pre-approved names; custom names require government approval with ~15-20% of submissions rejected."},
+  {country:"Estonia",flag:"🇪🇪",region:"Europe",severity:"notable",cat:"tech",title:"World's Most Digital Government",short:"Estonia has the world's most digitised legal and government system — citizens can vote, pay taxes, and access almost all public services online."},
+  {country:"Finland",flag:"🇫🇮",region:"Europe",severity:"notable",cat:"traffic",title:"Income-Based Speeding Fines",short:"Finland calculates speeding fines based on income — a Nokia executive was fined €116,000 for speeding; a 2024 case saw a €170,000 fine."},
+  {country:"France",flag:"🇫🇷",region:"Europe",severity:"notable",cat:"social",title:"Right to Disconnect Law",short:"Since 2017, French employees have a legal right to ignore work emails after hours — the world's first such law."},
+  {country:"Germany",flag:"🇩🇪",region:"Europe",severity:"notable",cat:"traffic",title:"Autobahn Rules & No-Sunday Trucks",short:"Germany has Autobahn sections with no speed limit — but running out of fuel is illegal, and trucks are banned on Sundays."},
+  {country:"Greece",flag:"🇬🇷",region:"Europe",severity:"unusual",cat:"unusual",title:"High Heels Banned at Ancient Sites",short:"Greece legally prohibits high-heeled shoes at ancient monuments to prevent damage to historic stone surfaces."},
+  {country:"Hungary",flag:"🇭🇺",region:"Europe",severity:"notable",cat:"social",title:"Constitutional Family Definition",short:"Hungary's constitution defines marriage exclusively as man-woman; same-sex marriage, adoption by same-sex couples, and legal gender change are all banned."},
+  {country:"Iceland",flag:"🇮🇸",region:"Europe",severity:"unusual",cat:"food",title:"Viking Fermented Feast Laws",short:"Iceland's midwinter Viking feast features fermented shark, sheep's heads, and pickled ram testicles — legally protected as cultural heritage."},
+  {country:"Ireland",flag:"🇮🇪",region:"Europe",severity:"notable",cat:"social",title:"Blasphemy Law Abolished 2018",short:"Ireland held a referendum in 2018 to remove blasphemy as a criminal offence from its constitution — a major shift for a historically Catholic state."},
+  {country:"Italy",flag:"🇮🇹",region:"Europe",severity:"notable",cat:"religion",title:"Civic Religious Ritual Legal Status",short:"Naples' Festa di San Gennaro has civic status; local law recognises the religious festival as part of the city's official cultural calendar."},
+  {country:"Kosovo",flag:"🇽🇰",region:"Europe",severity:"notable",cat:"social",title:"Partially Recognised State Laws",short:"Kosovo declared independence in 2008 and is recognised by ~100 countries; it operates under a Western-drafted constitution but Serbia does not recognise its laws."},
+  {country:"Latvia",flag:"🇱🇻",region:"Europe",severity:"notable",cat:"social",title:"Russian Language Laws",short:"Latvia has progressively restricted Russian-language education and media; Russian speakers face significant language-based legal requirements."},
+  {country:"Liechtenstein",flag:"🇱🇮",region:"Europe",severity:"notable",cat:"unusual",title:"Principality Laws — Prince Has Veto",short:"Liechtenstein's prince retains real veto power over legislation — a 2003 referendum gave the monarch power to dismiss governments and veto laws."},
+  {country:"Lithuania",flag:"🇱🇹",region:"Europe",severity:"notable",cat:"social",title:"Anti-LGBTQ Minor Protection Law",short:"Lithuania retains a law restricting 'promotion' of same-sex relationships to minors, similar to Russia's original 2013 law."},
+  {country:"Luxembourg",flag:"🇱🇺",region:"Europe",severity:"notable",cat:"social",title:"Drug Decriminalisation & Cannabis Reform",short:"Luxembourg decriminalised cannabis possession and became the first EU country to legalise home cannabis cultivation in 2023."},
+  {country:"Malta",flag:"🇲🇹",region:"Europe",severity:"notable",cat:"social",title:"Abortion Criminalisation",short:"Malta was the last EU country with a complete abortion ban, partially reformed in 2023 only for medical emergencies."},
+  {country:"Moldova",flag:"🇲🇩",region:"Europe",severity:"notable",cat:"social",title:"Transnistria — Breakaway Region Laws",short:"Moldova's breakaway region of Transnistria operates under Soviet-era laws backed by Russian forces — a parallel legal system unrecognised internationally."},
+  {country:"Monaco",flag:"🇲🇨",region:"Europe",severity:"notable",cat:"unusual",title:"No Income Tax & Residency Laws",short:"Monaco levies no personal income tax; residents must spend at least 6 months per year in the principality and meet strict wealth requirements."},
+  {country:"Montenegro",flag:"🇲🇪",region:"Europe",severity:"notable",cat:"social",title:"EU Accession & Anti-Corruption Laws",short:"Montenegro is in EU accession negotiations; the process has driven significant judicial and anti-corruption legal reform."},
+  {country:"Netherlands",flag:"🇳🇱",region:"Europe",severity:"notable",cat:"unusual",title:"Cannabis Tolerance & Euthanasia",short:"The Netherlands tolerates cannabis in licensed coffeeshops under a legal paradox, and was the world's first country to legalise euthanasia in 2002."},
+  {country:"North Macedonia",flag:"🇲🇰",region:"Europe",severity:"notable",cat:"social",title:"Name Change & EU Path Laws",short:"North Macedonia changed its name from 'Macedonia' in 2019 to resolve a dispute with Greece and unlock NATO/EU membership — with constitutional law changes required."},
+  {country:"Norway",flag:"🇳🇴",region:"Europe",severity:"notable",cat:"social",title:"Gender Board Quotas & Right to Roam",short:"Norway mandates 40% gender quotas on company boards and guarantees everyone the legal right to roam freely across private land."},
+  {country:"Poland",flag:"🇵🇱",region:"Europe",severity:"notable",cat:"social",title:"Abortion Near-Ban & Judicial Crisis",short:"Poland has one of Europe's most restrictive abortion laws; a Constitutional Tribunal ruled most abortions illegal in 2020, reversed partially in 2024."},
+  {country:"Portugal",flag:"🇵🇹",region:"Europe",severity:"notable",cat:"social",title:"Full Drug Decriminalisation",short:"Portugal decriminalised all drugs in 2001 — the world's first — and drug deaths and HIV rates plummeted as a result."},
+  {country:"Romania",flag:"🇷🇴",region:"Europe",severity:"notable",cat:"social",title:"Anti-Corruption DNA Court",short:"Romania created a specialised Anti-Corruption Directorate (DNA) that has prosecuted hundreds of politicians and officials."},
+  {country:"Russia",flag:"🇷🇺",region:"Europe",severity:"strict",cat:"tech",title:"VPN Restrictions & Sovereign Internet",short:"Russia's 2019 'sovereign internet' law allows disconnecting from the global web; thousands of sites are blocked and VPNs must register with authorities."},
+  {country:"San Marino",flag:"🇸🇲",region:"Europe",severity:"notable",cat:"unusual",title:"World's Oldest Republic",short:"San Marino claims to be the world's oldest republic (founded 301 AD) and is governed by two Captains Regent — a unique dual leadership system renewed every 6 months."},
+  {country:"Serbia",flag:"🇷🇸",region:"Europe",severity:"notable",cat:"social",title:"Press Freedom & Electoral Laws",short:"Serbia's media landscape is dominated by pro-government outlets; 2023 election fraud allegations led to mass protests and calls for legal reform."},
+  {country:"Slovakia",flag:"🇸🇰",region:"Europe",severity:"notable",cat:"social",title:"Judicial Independence Concerns",short:"Slovakia under PM Fico has moved to bring prosecution services under political control, triggering EU scrutiny over rule of law."},
+  {country:"Slovenia",flag:"🇸🇮",region:"Europe",severity:"notable",cat:"social",title:"Same-Sex Marriage Legalised",short:"Slovenia became the first ex-Yugoslav country to legalise same-sex marriage and adoption in 2022, following a Constitutional Court ruling."},
+  {country:"Spain",flag:"🇪🇸",region:"Europe",severity:"notable",cat:"unusual",title:"Regional Autonomy & Diverse Laws",short:"Spain's regional autonomy creates significant legal variation; Catalonia and the Basque Country have their own police forces and extensive self-governance."},
+  {country:"Sweden",flag:"🇸🇪",region:"Europe",severity:"notable",cat:"social",title:"Gender-Neutral Law & Pay Audits",short:"Sweden enshrines gender-neutral language in law and mandates that companies conduct annual gender pay audits."},
+  {country:"Switzerland",flag:"🇨🇭",region:"Europe",severity:"unusual",cat:"unusual",title:"No Flushing After 10pm & Lonely Pets",short:"Switzerland bans toilet flushing after 10pm in some apartments, requires companion animals for social species like goldfish, and mandates lobsters be stunned before boiling."},
+  {country:"Turkey",flag:"🇹🇷",region:"Europe",severity:"notable",cat:"social",title:"Article 301 — Insulting Turkishness",short:"Turkish law criminalises publicly insulting 'Turkishness' — Nobel laureate Orhan Pamuk was prosecuted under it in 2005."},
+  {country:"Ukraine",flag:"🇺🇦",region:"Europe",severity:"notable",cat:"social",title:"Wartime Law & Martial Law",short:"Ukraine has been under martial law since Russia's 2022 invasion; men aged 18-60 cannot leave the country and military conscription is enforced."},
+  {country:"United Kingdom",flag:"🇬🇧",region:"Europe",severity:"unusual",cat:"unusual",title:"The Salmon Act & Other Strange Laws",short:"The Salmon Act 1986 makes handling salmon 'in suspicious circumstances' a criminal offence carrying up to 2 years in prison."},
+  {country:"Vatican City",flag:"🇻🇦",region:"Europe",severity:"notable",cat:"unusual",title:"World's Smallest State Laws",short:"Vatican City has no taxes, no marriage law for citizens, and divorce is impossible — it's one of only two places where divorce is unavailable (with the Philippines)."},
+  // NORTH AMERICA
+  {country:"Antigua and Barbuda",flag:"🇦🇬",region:"North America",severity:"notable",cat:"social",title:"Colonial Sodomy Laws",short:"Antigua retains British colonial-era laws criminalising same-sex relations, though enforcement is limited and reform is under debate."},
+  {country:"Bahamas",flag:"🇧🇸",region:"North America",severity:"notable",cat:"social",title:"Strict Drug Trafficking Laws",short:"The Bahamas imposes severe penalties for drug trafficking due to its position as a transit hub; mandatory minimum sentences apply."},
+  {country:"Barbados",flag:"🇧🇧",region:"North America",severity:"notable",cat:"social",title:"Sodomy Laws Struck Down 2022",short:"Barbados's High Court struck down its colonial-era buggery law in 2022, decriminalising same-sex relations."},
+  {country:"Belize",flag:"🇧🇿",region:"North America",severity:"notable",cat:"social",title:"Sodomy Laws Decriminalised 2019",short:"Belize's Supreme Court struck down its colonial-era sodomy law in 2019, making it a landmark case in the Caribbean."},
+  {country:"Canada",flag:"🇨🇦",region:"North America",severity:"notable",cat:"tech",title:"Anti-Spam Law (CASL)",short:"Canada's anti-spam law is among the world's toughest — companies must obtain express consent for commercial emails, with fines up to C$10 million."},
+  {country:"Costa Rica",flag:"🇨🇷",region:"North America",severity:"notable",cat:"environment",title:"Constitutional Right to Environment",short:"Costa Rica's constitution protects the right to a healthy environment; the country abolished its military in 1948 and directs funds to environmental protection."},
+  {country:"Cuba",flag:"🇨🇺",region:"North America",severity:"strict",cat:"tech",title:"Internet & Media State Control",short:"Cuba criminalises online dissent under Decree 370; private ownership of printing presses is banned, and the internet was shut down during 2021 protests."},
+  {country:"Dominica",flag:"🇩🇲",region:"North America",severity:"notable",cat:"environment",title:"Nature Isle Environmental Laws",short:"Dominica has some of the Caribbean's strongest environmental protections and is working toward becoming the world's first climate-resilient country."},
+  {country:"Dominican Republic",flag:"🇩🇴",region:"North America",severity:"notable",cat:"social",title:"Total Abortion Ban",short:"The Dominican Republic has a complete ban on abortion with no exceptions — one of the most restrictive in the world."},
+  {country:"El Salvador",flag:"🇸🇻",region:"North America",severity:"strict",cat:"social",title:"State of Exception & Gang Laws",short:"El Salvador's state of exception (since 2022) suspended due process rights; 70,000+ people were arrested in a mass crackdown with minimal legal oversight."},
+  {country:"Grenada",flag:"🇬🇩",region:"North America",severity:"notable",cat:"social",title:"Colonial-Era Buggery Laws",short:"Grenada retains British colonial-era laws criminalising same-sex relations with up to 10 years in prison."},
+  {country:"Guatemala",flag:"🇬🇹",region:"North America",severity:"notable",cat:"social",title:"Anti-Corruption Legal Battle",short:"Guatemala's former Attorney General attempted to arrest President-elect Arévalo in 2023 in a move widely condemned as a constitutional crisis."},
+  {country:"Haiti",flag:"🇭🇹",region:"North America",severity:"strict",cat:"social",title:"Gang Control & Legal Collapse",short:"Haiti's legal system has effectively collapsed; gangs control most of Port-au-Prince and a Kenyan-led security force arrived in 2024."},
+  {country:"Honduras",flag:"🇭🇳",region:"North America",severity:"notable",cat:"social",title:"Abortion Ban & Drug War Laws",short:"Honduras has a complete abortion ban and maintains militarised anti-drug policies; former president Juan Orlando Hernández was extradited to the US on drug charges in 2022."},
+  {country:"Jamaica",flag:"🇯🇲",region:"North America",severity:"notable",cat:"social",title:"Buggery Law Debate",short:"Jamaica retains colonial-era buggery laws and the Supreme Court refused to strike them down in 2023; the law remains a major human rights flashpoint."},
+  {country:"Mexico",flag:"🇲🇽",region:"North America",severity:"notable",cat:"unusual",title:"Ley Seca — Election Alcohol Bans",short:"Mexico bans alcohol sales for 24-72 hours before elections to prevent vote-buying and reduce violence — a tradition since the early 20th century."},
+  {country:"Nicaragua",flag:"🇳🇮",region:"North America",severity:"strict",cat:"social",title:"Ortega Dictatorship Laws",short:"Nicaragua has stripped citizenship from hundreds of opponents and exiled them; the Catholic Church has been targeted and foreign NGOs expelled."},
+  {country:"Panama",flag:"🇵🇦",region:"North America",severity:"notable",cat:"social",title:"Mining Protest & Environmental Laws",short:"Panama's Supreme Court struck down a copper mining contract in 2023 following massive protests; environmental law played a central role."},
+  {country:"Saint Kitts and Nevis",flag:"🇰🇳",region:"North America",severity:"notable",cat:"social",title:"Citizenship by Investment Program",short:"Saint Kitts runs one of the world's oldest citizenship-by-investment programs (since 1984); $250,000 buys a passport."},
+  {country:"Saint Lucia",flag:"🇱🇨",region:"North America",severity:"notable",cat:"social",title:"Colonial Sodomy Laws",short:"Saint Lucia retains British colonial-era laws criminalising same-sex relations, though reform discussions are ongoing."},
+  {country:"Saint Vincent and the Grenadines",flag:"🇻🇨",region:"North America",severity:"notable",cat:"social",title:"Cannabis Decriminalisation",short:"Saint Vincent decriminalised cannabis possession in 2023 and licensed cultivation for medicinal and religious use."},
+  {country:"Trinidad and Tobago",flag:"🇹🇹",region:"North America",severity:"notable",cat:"social",title:"Colonial Sodomy Laws — High Court Ruling",short:"Trinidad's High Court struck down colonial-era sodomy laws in 2018, though the ruling was overturned on appeal in 2023, recriminalising same-sex relations."},
+  {country:"United States",flag:"🇺🇸",region:"North America",severity:"unusual",cat:"unusual",title:"Bizarre State-Level Laws",short:"US states have hundreds of outdated laws — from banning ice cream on Sundays to making it illegal to frown at police. Tennessee's streaming password law is modern and active."},
+  // SOUTH AMERICA
+  {country:"Argentina",flag:"🇦🇷",region:"South America",severity:"notable",cat:"social",title:"Gender Identity Law",short:"Argentina's 2012 Gender Identity Law allows legal gender change with no medical requirements — self-declaration only — inspiring laws in 20+ countries."},
+  {country:"Bolivia",flag:"🇧🇴",region:"South America",severity:"notable",cat:"unusual",title:"Wives' One-Glass Law",short:"A century-old Bolivian law technically limits wives to one glass of wine at public events — never enforced but never repealed."},
+  {country:"Brazil",flag:"🇧🇷",region:"South America",severity:"notable",cat:"environment",title:"Amazon Forest Code",short:"Brazil requires Amazon landowners to preserve 80% of their land as forest — the highest private land preservation requirement anywhere."},
+  {country:"Chile",flag:"🇨🇱",region:"South America",severity:"notable",cat:"social",title:"Same-Sex Marriage & Constitution Debates",short:"Chile legalised same-sex marriage in 2022; two attempts to write a new constitution (2022 and 2023) were both rejected in referendums."},
+  {country:"Colombia",flag:"🇨🇴",region:"South America",severity:"unusual",cat:"unusual",title:"Constitutional Right to Personal Drug Use",short:"Colombia's Constitutional Court ruled personal drug use is a fundamental human right — possession of cocaine up to 1g is decriminalised."},
+  {country:"Ecuador",flag:"🇪🇨",region:"South America",severity:"notable",cat:"environment",title:"Rights of Nature Law",short:"Ecuador's 2008 constitution was the world's first to give nature (Pachamama) constitutional rights — rivers and forests can be legally defended in court."},
+  {country:"Guyana",flag:"🇬🇾",region:"South America",severity:"notable",cat:"social",title:"Oil Boom Legal Reforms",short:"Guyana's sudden oil wealth since 2020 has prompted rapid legislative changes around natural resource law, taxation, and sovereign wealth management."},
+  {country:"Paraguay",flag:"🇵🇾",region:"South America",severity:"notable",cat:"social",title:"Abortion Ban & Contraception Laws",short:"Paraguay has one of South America's most restrictive abortion laws with minimal exceptions, and has been criticised for denying contraception to rape victims."},
+  {country:"Peru",flag:"🇵🇪",region:"South America",severity:"notable",cat:"social",title:"Political Instability & Impeachment Laws",short:"Peru has had 6 presidents in 7 years; its constitution allows 'moral incapacity' impeachment, used repeatedly in political power struggles."},
+  {country:"Suriname",flag:"🇸🇷",region:"South America",severity:"notable",cat:"social",title:"Former Dictator Convicted",short:"Suriname's former military dictator Dési Bouterse was convicted of murder in 2019 while still serving as president — a unique legal situation."},
+  {country:"Uruguay",flag:"🇺🇾",region:"South America",severity:"notable",cat:"social",title:"World's First State-Regulated Cannabis",short:"Uruguay became the world's first country to fully legalise and state-regulate cannabis in 2013 — citizens can buy from pharmacies."},
+  {country:"Venezuela",flag:"🇻🇪",region:"South America",severity:"notable",cat:"tech",title:"Price Controls & Currency Laws",short:"Venezuela criminalises selling above government price caps and exchanging currency at market rates — laws economists say worsened hyperinflation."},
+  // MIDDLE EAST
+  {country:"Israel",flag:"🇮🇱",region:"Middle East",severity:"notable",cat:"religion",title:"Shabbat Laws & No Civil Marriage",short:"Israel has no public transport on Shabbat in most cities and no civil marriage — Jews must marry through the Orthodox Rabbinate."},
+  {country:"Palestine",flag:"🇵🇸",region:"Middle East",severity:"strict",cat:"social",title:"Occupation & Fragmented Legal System",short:"Gaza and the West Bank operate under fragmented legal systems; Israeli military law governs the West Bank while Gaza has been under severe wartime conditions since 2023."},
+  {country:"United Arab Emirates",flag:"🇦🇪",region:"Middle East",severity:"strict",cat:"social",title:"Public Behaviour & LGBTQ+ Laws",short:"UAE bans public displays of affection, criminalises same-sex relations (up to 10 years), and digital swearing can result in deportation."},
+  // OCEANIA
+  {country:"Australia",flag:"🇦🇺",region:"Oceania",severity:"notable",cat:"social",title:"Compulsory Voting",short:"Voting is mandatory in Australia — failing without a valid excuse results in a fine. Turnout consistently exceeds 90%."},
+  {country:"Fiji",flag:"🇫🇯",region:"Oceania",severity:"notable",cat:"social",title:"Post-Coup Constitutional Law",short:"Fiji has experienced four coups since 1987; a new constitution was adopted in 2013 and the country returned to democracy in 2022."},
+  {country:"Kiribati",flag:"🇰🇮",region:"Oceania",severity:"notable",cat:"environment",title:"Climate Emergency Legal Status",short:"Kiribati faces existential threat from rising seas and is exploring novel legal arrangements to maintain statehood even if its territory is submerged."},
+  {country:"Marshall Islands",flag:"🇲🇭",region:"Oceania",severity:"notable",cat:"environment",title:"Nuclear Testing Legacy Laws",short:"The Marshall Islands is still dealing with the legal aftermath of US nuclear tests (1946-1958); compensation claims and land contamination laws remain unresolved."},
+  {country:"Micronesia",flag:"🇫🇲",region:"Oceania",severity:"notable",cat:"social",title:"Compact of Free Association Laws",short:"Micronesia operates under a Compact of Free Association with the USA, giving US military access in exchange for funding and the right of Micronesians to live and work in the US."},
+  {country:"Nauru",flag:"🇳🇷",region:"Oceania",severity:"notable",cat:"social",title:"Asylum Seeker Offshore Processing",short:"Australia processes asylum seekers on Nauru under a bilateral agreement; Nauru earns significant revenue from this arrangement while detainees face indefinite detention."},
+  {country:"New Zealand",flag:"🇳🇿",region:"Oceania",severity:"notable",cat:"social",title:"Māori Rights & Treaty Laws",short:"The Treaty of Waitangi (1840) has constitutional status; Māori language is co-official and the Waitangi Tribunal hears ongoing claims about treaty breaches."},
+  {country:"Palau",flag:"🇵🇼",region:"Oceania",severity:"notable",cat:"environment",title:"World's First Shark Sanctuary",short:"Palau established the world's first shark sanctuary in 2009, banning all shark fishing in its waters — later expanded with extensive marine protected areas."},
+  {country:"Papua New Guinea",flag:"🇵🇬",region:"Oceania",severity:"notable",cat:"social",title:"Sorcery & Witchcraft Violence Laws",short:"Papua New Guinea repealed its Sorcery Act in 2013 but violence against people accused of witchcraft continues; new laws target such killings specifically."},
+  {country:"Samoa",flag:"🇼🇸",region:"Oceania",severity:"notable",cat:"religion",title:"Christian State Constitution",short:"Samoa's constitution declares it a Christian state; Sunday trading is heavily restricted and the government can close businesses on religious grounds."},
+  {country:"Solomon Islands",flag:"🇸🇧",region:"Oceania",severity:"notable",cat:"social",title:"China Relations & Security Laws",short:"Solomon Islands signed a security agreement with China in 2022, prompting changes to its foreign relations law and concerns from Australia and the US."},
+  {country:"Tonga",flag:"🇹🇴",region:"Oceania",severity:"notable",cat:"social",title:"Constitutional Monarchy Reforms",short:"Tonga transitioned from an absolute to a constitutional monarchy in 2010; the king retains significant powers but commoners now hold the majority of parliamentary seats."},
+  {country:"Tuvalu",flag:"🇹🇻",region:"Oceania",severity:"notable",cat:"environment",title:"Digital Nation Law",short:"Tuvalu is creating a digital nation in the metaverse to preserve its statehood as its physical islands are threatened by rising sea levels — a world-first legal concept."},
+  {country:"Vanuatu",flag:"🇻🇺",region:"Oceania",severity:"notable",cat:"social",title:"Kastom Law & Dual Legal System",short:"Vanuatu formally recognises kastom (customary law) alongside the civil legal system; chiefs administer traditional law in villages."},
+];
+
+const emergency = {
+  "Algeria":{police:"17",ambulance:"14",fire:"14"},"Angola":{police:"113",ambulance:"112",fire:"115"},"Benin":{police:"117",ambulance:"112",fire:"118"},"Botswana":{police:"999",ambulance:"997",fire:"998"},"Burkina Faso":{police:"17",ambulance:"112",fire:"18"},"Burundi":{police:"112",ambulance:"112",fire:"118"},"Cabo Verde":{police:"132",ambulance:"130",fire:"131"},"Cameroon":{police:"117",ambulance:"115",fire:"118"},"Central African Republic":{police:"117",ambulance:"1220",fire:"118"},"Chad":{police:"17",ambulance:"2251-4242",fire:"18"},"Comoros":{police:"17",ambulance:"112",fire:"18"},"Democratic Republic of the Congo":{police:"112",ambulance:"112",fire:"118"},"Republic of the Congo":{police:"117",ambulance:"15",fire:"118"},"Djibouti":{police:"17",ambulance:"351-351",fire:"18"},"Egypt":{police:"122",ambulance:"123",fire:"180"},"Equatorial Guinea":{police:"114",ambulance:"112",fire:"115"},"Eritrea":{police:"113",ambulance:"114",fire:"115"},"Eswatini":{police:"999",ambulance:"977",fire:"933"},"Ethiopia":{police:"991",ambulance:"907",fire:"939"},"Gabon":{police:"1730",ambulance:"1300",fire:"18"},"Gambia":{police:"117",ambulance:"116",fire:"118"},"Ghana":{police:"191",ambulance:"193",fire:"192"},"Guinea":{police:"117",ambulance:"629-000-000",fire:"18"},"Guinea-Bissau":{police:"117",ambulance:"119",fire:"118"},"Ivory Coast":{police:"110",ambulance:"185",fire:"180"},"Kenya":{police:"999",ambulance:"999",fire:"999"},"Lesotho":{police:"123",ambulance:"121",fire:"122"},"Liberia":{police:"911",ambulance:"911",fire:"911"},"Libya":{police:"1515",ambulance:"1515",fire:"1515"},"Madagascar":{police:"117",ambulance:"124",fire:"118"},"Malawi":{police:"997",ambulance:"998",fire:"999"},"Mali":{police:"17",ambulance:"15",fire:"18"},"Mauritania":{police:"17",ambulance:"101",fire:"118"},"Mauritius":{police:"999",ambulance:"114",fire:"995"},"Morocco":{police:"19",ambulance:"15",fire:"15"},"Mozambique":{police:"119",ambulance:"117",fire:"198"},"Namibia":{police:"10111",ambulance:"10111",fire:"211-2270"},"Niger":{police:"17",ambulance:"15",fire:"18"},"Nigeria":{police:"199",ambulance:"199",fire:"199"},"Rwanda":{police:"112",ambulance:"912",fire:"111"},"São Tomé and Príncipe":{police:"112",ambulance:"112",fire:"112"},"Senegal":{police:"17",ambulance:"15",fire:"18"},"Sierra Leone":{police:"999",ambulance:"999",fire:"019"},"Somalia":{police:"888",ambulance:"888",fire:"555"},"South Africa":{police:"10111",ambulance:"10177",fire:"10177"},"South Sudan":{police:"777",ambulance:"920",fire:"999"},"Sudan":{police:"999",ambulance:"333",fire:"998"},"Tanzania":{police:"112",ambulance:"112",fire:"114"},"Togo":{police:"117",ambulance:"118",fire:"118"},"Tunisia":{police:"197",ambulance:"190",fire:"198"},"Uganda":{police:"112",ambulance:"911",fire:"112"},"Zambia":{police:"999",ambulance:"991",fire:"993"},"Zimbabwe":{police:"995",ambulance:"994",fire:"993"},
+  "Afghanistan":{police:"119",ambulance:"112",fire:"119"},"Armenia":{police:"102",ambulance:"103",fire:"101"},"Azerbaijan":{police:"102",ambulance:"103",fire:"101"},"Bahrain":{police:"999",ambulance:"999",fire:"999"},"Bangladesh":{police:"999",ambulance:"999",fire:"999"},"Bhutan":{police:"113",ambulance:"112",fire:"110"},"Brunei":{police:"993",ambulance:"991",fire:"995"},"Cambodia":{police:"117",ambulance:"119",fire:"118"},"China":{police:"110",ambulance:"120",fire:"119"},"India":{police:"100",ambulance:"102",fire:"101"},"Indonesia":{police:"110",ambulance:"118",fire:"113"},"Iran":{police:"110",ambulance:"115",fire:"125"},"Iraq":{police:"104",ambulance:"122",fire:"115"},"Japan":{police:"110",ambulance:"119",fire:"119"},"Jordan":{police:"911",ambulance:"911",fire:"911"},"Kazakhstan":{police:"102",ambulance:"103",fire:"101"},"Kuwait":{police:"112",ambulance:"112",fire:"112"},"Kyrgyzstan":{police:"102",ambulance:"103",fire:"101"},"Laos":{police:"191",ambulance:"195",fire:"190"},"Lebanon":{police:"112",ambulance:"140",fire:"175"},"Malaysia":{police:"999",ambulance:"999",fire:"994"},"Maldives":{police:"119",ambulance:"102",fire:"118"},"Mongolia":{police:"102",ambulance:"103",fire:"101"},"Myanmar":{police:"199",ambulance:"192",fire:"191"},"Nepal":{police:"100",ambulance:"102",fire:"101"},"North Korea":{police:"N/A",ambulance:"N/A",fire:"N/A"},"Oman":{police:"9999",ambulance:"9999",fire:"9999"},"Pakistan":{police:"15",ambulance:"1122",fire:"16"},"Philippines":{police:"911",ambulance:"911",fire:"911"},"Qatar":{police:"999",ambulance:"999",fire:"999"},"Saudi Arabia":{police:"999",ambulance:"997",fire:"998"},"Singapore":{police:"999",ambulance:"995",fire:"995"},"South Korea":{police:"112",ambulance:"119",fire:"119"},"Sri Lanka":{police:"119",ambulance:"110",fire:"111"},"Syria":{police:"112",ambulance:"110",fire:"113"},"Taiwan":{police:"110",ambulance:"119",fire:"119"},"Tajikistan":{police:"02",ambulance:"03",fire:"01"},"Thailand":{police:"191",ambulance:"1669",fire:"199"},"Timor-Leste":{police:"112",ambulance:"112",fire:"115"},"Turkmenistan":{police:"02",ambulance:"03",fire:"01"},"Uzbekistan":{police:"102",ambulance:"103",fire:"101"},"Vietnam":{police:"113",ambulance:"115",fire:"114"},"Yemen":{police:"194",ambulance:"191",fire:"191"},
+  "Albania":{police:"129",ambulance:"127",fire:"128"},"Andorra":{police:"110",ambulance:"118",fire:"118"},"Austria":{police:"133",ambulance:"144",fire:"122"},"Belarus":{police:"102",ambulance:"103",fire:"101"},"Belgium":{police:"101",ambulance:"100",fire:"100"},"Bosnia and Herzegovina":{police:"122",ambulance:"124",fire:"123"},"Bulgaria":{police:"166",ambulance:"150",fire:"160"},"Croatia":{police:"192",ambulance:"194",fire:"193"},"Cyprus":{police:"199",ambulance:"199",fire:"199"},"Czech Republic":{police:"158",ambulance:"155",fire:"150"},"Denmark":{police:"112",ambulance:"112",fire:"112"},"Estonia":{police:"112",ambulance:"112",fire:"112"},"Finland":{police:"112",ambulance:"112",fire:"112"},"France":{police:"17",ambulance:"15",fire:"18"},"Germany":{police:"110",ambulance:"112",fire:"112"},"Greece":{police:"100",ambulance:"166",fire:"199"},"Hungary":{police:"107",ambulance:"104",fire:"105"},"Iceland":{police:"112",ambulance:"112",fire:"112"},"Ireland":{police:"112",ambulance:"112",fire:"112"},"Italy":{police:"112",ambulance:"118",fire:"115"},"Kosovo":{police:"192",ambulance:"194",fire:"193"},"Latvia":{police:"110",ambulance:"113",fire:"112"},"Liechtenstein":{police:"117",ambulance:"144",fire:"118"},"Lithuania":{police:"112",ambulance:"112",fire:"112"},"Luxembourg":{police:"113",ambulance:"112",fire:"112"},"Malta":{police:"112",ambulance:"112",fire:"112"},"Moldova":{police:"112",ambulance:"112",fire:"112"},"Monaco":{police:"17",ambulance:"15",fire:"18"},"Montenegro":{police:"122",ambulance:"124",fire:"123"},"Netherlands":{police:"112",ambulance:"112",fire:"112"},"North Macedonia":{police:"192",ambulance:"194",fire:"193"},"Norway":{police:"112",ambulance:"113",fire:"110"},"Poland":{police:"112",ambulance:"112",fire:"112"},"Portugal":{police:"112",ambulance:"112",fire:"112"},"Romania":{police:"112",ambulance:"112",fire:"112"},"Russia":{police:"102",ambulance:"103",fire:"101"},"San Marino":{police:"113",ambulance:"118",fire:"115"},"Serbia":{police:"192",ambulance:"194",fire:"193"},"Slovakia":{police:"158",ambulance:"155",fire:"150"},"Slovenia":{police:"113",ambulance:"112",fire:"112"},"Spain":{police:"091",ambulance:"061",fire:"080"},"Sweden":{police:"112",ambulance:"112",fire:"112"},"Switzerland":{police:"117",ambulance:"144",fire:"118"},"Turkey":{police:"155",ambulance:"112",fire:"110"},"Ukraine":{police:"102",ambulance:"103",fire:"101"},"United Kingdom":{police:"999",ambulance:"999",fire:"999"},"Vatican City":{police:"112",ambulance:"118",fire:"115"},
+  "Antigua and Barbuda":{police:"911",ambulance:"911",fire:"911"},"Bahamas":{police:"919",ambulance:"919",fire:"919"},"Barbados":{police:"211",ambulance:"511",fire:"311"},"Belize":{police:"911",ambulance:"90",fire:"90"},"Canada":{police:"911",ambulance:"911",fire:"911"},"Costa Rica":{police:"911",ambulance:"911",fire:"911"},"Cuba":{police:"106",ambulance:"104",fire:"105"},"Dominica":{police:"999",ambulance:"999",fire:"999"},"Dominican Republic":{police:"911",ambulance:"911",fire:"911"},"El Salvador":{police:"911",ambulance:"132",fire:"913"},"Grenada":{police:"911",ambulance:"724",fire:"911"},"Guatemala":{police:"110",ambulance:"122",fire:"123"},"Haiti":{police:"114",ambulance:"115",fire:"115"},"Honduras":{police:"911",ambulance:"195",fire:"198"},"Jamaica":{police:"119",ambulance:"110",fire:"110"},"Mexico":{police:"911",ambulance:"911",fire:"911"},"Nicaragua":{police:"118",ambulance:"128",fire:"115"},"Panama":{police:"104",ambulance:"911",fire:"103"},"Saint Kitts and Nevis":{police:"911",ambulance:"911",fire:"911"},"Saint Lucia":{police:"999",ambulance:"911",fire:"911"},"Saint Vincent and the Grenadines":{police:"911",ambulance:"911",fire:"911"},"Trinidad and Tobago":{police:"999",ambulance:"990",fire:"990"},"United States":{police:"911",ambulance:"911",fire:"911"},
+  "Argentina":{police:"101",ambulance:"107",fire:"100"},"Bolivia":{police:"110",ambulance:"118",fire:"119"},"Brazil":{police:"190",ambulance:"192",fire:"193"},"Chile":{police:"133",ambulance:"131",fire:"132"},"Colombia":{police:"123",ambulance:"125",fire:"119"},"Ecuador":{police:"101",ambulance:"911",fire:"102"},"Guyana":{police:"911",ambulance:"913",fire:"912"},"Paraguay":{police:"911",ambulance:"141",fire:"132"},"Peru":{police:"105",ambulance:"106",fire:"116"},"Suriname":{police:"115",ambulance:"113",fire:"110"},"Uruguay":{police:"911",ambulance:"105",fire:"104"},"Venezuela":{police:"171",ambulance:"171",fire:"171"},
+  "Israel":{police:"100",ambulance:"101",fire:"102"},"Palestine":{police:"100",ambulance:"101",fire:"102"},"United Arab Emirates":{police:"999",ambulance:"998",fire:"997"},
+  "Australia":{police:"000",ambulance:"000",fire:"000"},"Fiji":{police:"911",ambulance:"911",fire:"910"},"Kiribati":{police:"992",ambulance:"994",fire:"993"},"Marshall Islands":{police:"911",ambulance:"911",fire:"911"},"Micronesia":{police:"911",ambulance:"911",fire:"911"},"Nauru":{police:"110",ambulance:"111",fire:"112"},"New Zealand":{police:"111",ambulance:"111",fire:"111"},"Palau":{police:"911",ambulance:"911",fire:"911"},"Papua New Guinea":{police:"000",ambulance:"000",fire:"000"},"Samoa":{police:"995",ambulance:"994",fire:"996"},"Solomon Islands":{police:"999",ambulance:"999",fire:"999"},"Tonga":{police:"922",ambulance:"933",fire:"911"},"Tuvalu":{police:"911",ambulance:"911",fire:"911"},"Vanuatu":{police:"111",ambulance:"112",fire:"113"},
+};
+
+const seen=new Set();
+const allCountries=countries.filter(c=>{if(seen.has(c.country))return false;seen.add(c.country);return true;});
+const severityMap={strict:{label:'Strict',cls:'severity-strict'},moderate:{label:'Moderate',cls:'severity-moderate'},unusual:{label:'Unusual',cls:'severity-unusual'},notable:{label:'Notable',cls:'severity-notable'}};
+const accentMap={strict:'var(--red)',moderate:'var(--orange)',unusual:'var(--teal)',notable:'var(--blue)'};
+let activeSev='all',activeRegion='all',searchQ='';
+const aiCache={};
+
+function getEmergency(c){return emergency[c]||{police:"112",ambulance:"112",fire:"112"};}
+
+function getVisible(){
+  return allCountries.filter(c=>{
+    const matchSev=activeSev==='all'||c.severity===activeSev;
+    const matchReg=activeRegion==='all'||c.region===activeRegion;
+    const q=searchQ.toLowerCase();
+    const matchSearch=!q||c.country.toLowerCase().includes(q)||c.title.toLowerCase().includes(q)||c.short.toLowerCase().includes(q);
+    return matchSev&&matchReg&&matchSearch;
+  });
+}
+
+function renderGrid(){
+  const grid=document.getElementById('grid');
+  const bar=document.getElementById('resultsBar');
+  const visible=getVisible();
+  bar.textContent=`Showing ${visible.length} of ${allCountries.length} countries`;
+  grid.innerHTML='';
+  if(!visible.length){grid.innerHTML='<div class="empty">No countries match your search</div>';return;}
+  visible.forEach(c=>{
+    const sv=severityMap[c.severity];
+    const em=getEmergency(c.country);
+    const div=document.createElement('div');
+    div.className='card';
+    div.style.setProperty('--card-accent',accentMap[c.severity]);
+    div.innerHTML=`
+      <div class="card-top">
+        <div class="card-flag-country"><span class="card-flag">${c.flag}</span><span class="card-country">${c.country}</span></div>
+        <span class="severity-badge ${sv.cls}">${sv.label}</span>
+      </div>
+      <div class="card-title">${c.title}</div>
+      <p class="card-desc">${c.short}</p>
+      <div class="emergency-strip">
+        <span class="emergency-icon">🚨</span>
+        <span class="emergency-label">Emergency</span>
+        <span class="emergency-nums">🚔 ${em.police} &nbsp;🚑 ${em.ambulance} &nbsp;🚒 ${em.fire}</span>
+      </div>
+      <div class="card-tags"><span class="tag">${c.region}</span><span class="tag">${c.cat}</span><span class="tag">${c.severity}</span></div>`;
+    div.addEventListener('click',()=>openModal(c));
+    grid.appendChild(div);
+  });
+}
+
+async function openModal(c){
+  const em=getEmergency(c.country);
+  const sv=severityMap[c.severity];
+  document.getElementById('mFlag').textContent=c.flag;
+  document.getElementById('mCountry').textContent=c.country+' · '+c.region;
+  document.getElementById('mTitle').textContent=c.title;
+  document.getElementById('mSeverity').innerHTML=`
+    <span class="severity-badge ${sv.cls}">${sv.label}</span>
+    <div class="modal-emergency">
+      <span class="modal-emergency-icon">🚨</span>
+      <div>
+        <div class="modal-emergency-title">Emergency Numbers — ${c.country}</div>
+        <div class="modal-emergency-numbers">
+          <div class="modal-emergency-num">🚔 ${em.police}<small>Police</small></div>
+          <div class="modal-emergency-num">🚑 ${em.ambulance}<small>Ambulance</small></div>
+          <div class="modal-emergency-num">🚒 ${em.fire}<small>Fire</small></div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('mBody').innerHTML=`<div class="modal-ai-loading"><div><span class="ai-dot"></span><span class="ai-dot"></span><span class="ai-dot"></span></div><p>Generating details for ${c.country}…</p></div>`;
+  if(aiCache[c.country]){renderModalContent(aiCache[c.country]);return;}
+  try{
+    const prompt=`You are a legal encyclopedia. For the country "${c.country}", provide detailed information about this notable law/rule: "${c.title}". Respond ONLY with valid JSON (no markdown, no backticks):{"background":"2-3 sentences","whatIsRegulated":"2-3 sentences","penalty":"1-2 sentences","facts":[{"k":"label","v":"value"},{"k":"label","v":"value"},{"k":"label","v":"value"},{"k":"label","v":"value"}]}`;
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+    const data=await res.json();
+    const parsed=JSON.parse(data.content.map(i=>i.text||'').join('').replace(/```json|```/g,'').trim());
+    aiCache[c.country]=parsed;
+    renderModalContent(parsed);
+  }catch(e){
+    document.getElementById('mBody').innerHTML=`<div class="modal-section"><h3>Overview</h3><p>${c.short}</p></div>`;
+  }
+}
+
+function renderModalContent(d){
+  document.getElementById('mBody').innerHTML=`
+    <div class="modal-section"><h3>Background</h3><p>${d.background}</p></div>
+    <div class="modal-section"><h3>What's Regulated</h3><p>${d.whatIsRegulated}</p></div>
+    <div class="modal-section"><h3>Penalty</h3><div class="penalty-box"><span class="penalty-icon">⚖️</span><span class="penalty-text">${d.penalty}</span></div></div>
+    <div class="modal-section"><h3>Key Facts</h3><div class="fact-grid">${d.facts.map(f=>`<div class="fact-item"><div class="fact-key">${f.k}</div><div class="fact-val">${f.v}</div></div>`).join('')}</div></div>`;
+}
+
+function closeModal(e){
+  if(!e||e.target===document.getElementById('overlay')||e.target.classList.contains('modal-close')){
+    document.getElementById('overlay').classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); activeSev=btn.dataset.sev; renderGrid();
+}));
+document.querySelectorAll('.region-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.region-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); activeRegion=btn.dataset.region; renderGrid();
+}));
+document.getElementById('searchInput').addEventListener('input',e=>{searchQ=e.target.value;renderGrid();});
+renderGrid();
+</script>
+</body>
+</html>

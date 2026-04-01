@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laws of the World — Unlock</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14; --surface: #13161d; --card: #181c25;
+    --border: rgba(255,255,255,0.07); --text: #e8e2d5;
+    --muted: #6b7280; --gold: #f0b429; --red: #ef4444;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Libre Baskerville', serif;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  /* animated background lines */
+  body::before {
+    content:''; position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(240,180,41,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(59,130,246,0.04) 0%, transparent 50%);
+    pointer-events:none;
+  }
+  body::after {
+    content:''; position:fixed; inset:0;
+    background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);
+    pointer-events:none;
+  }
+
+  .lock-wrap {
+    width: 100%; max-width: 420px;
+    padding: 20px;
+    position: relative; z-index: 1;
+    animation: rise 0.7s ease forwards;
+  }
+
+  @keyframes rise { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  .lock-icon {
+    text-align:center; margin-bottom: 32px;
+  }
+  .lock-icon .globe { font-size: 56px; display:block; margin-bottom:12px; }
+  .lock-icon .eyebrow {
+    font-family:'DM Mono',monospace; font-size:10px; letter-spacing:5px;
+    text-transform:uppercase; color:var(--gold);
+  }
+
+  h1 {
+    font-family:'DM Serif Display',serif; font-size:38px;
+    text-align:center; font-weight:400; line-height:1.1;
+    margin-bottom:6px; color:var(--text);
+  }
+  h1 i { color:var(--gold); font-style:italic; }
+  .subtitle {
+    text-align:center; font-size:13px; color:var(--muted);
+    font-style:italic; margin-bottom:36px;
+  }
+
+  .card {
+    background: var(--card); border:1px solid var(--border);
+    border-radius:8px; padding:36px 34px;
+  }
+
+  .field { margin-bottom:18px; }
+  .field label {
+    display:block; font-family:'DM Mono',monospace;
+    font-size:10px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--muted); margin-bottom:8px;
+  }
+  .field input {
+    width:100%; background:var(--surface); border:1px solid var(--border);
+    border-radius:4px; padding:12px 14px;
+    font-family:'DM Mono',monospace; font-size:14px;
+    color:var(--text); outline:none; transition:border-color 0.2s;
+    letter-spacing:1px;
+  }
+  .field input:focus { border-color:var(--gold); }
+  .field input::placeholder { color:var(--muted); letter-spacing:1px; }
+
+  .error-msg {
+    background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25);
+    border-radius:4px; padding:10px 14px; margin-bottom:18px;
+    font-family:'DM Mono',monospace; font-size:12px; color:#f87171;
+    letter-spacing:1px;
+  }
+
+  .btn-unlock {
+    width:100%; padding:14px;
+    background:var(--gold); color:#000;
+    font-family:'DM Mono',monospace; font-size:11px;
+    letter-spacing:4px; text-transform:uppercase;
+    border:none; border-radius:4px; cursor:pointer;
+    font-weight:500; transition:all 0.2s; margin-top:6px;
+  }
+  .btn-unlock:hover { background:#e0a820; transform:translateY(-1px); box-shadow:0 4px 20px rgba(240,180,41,0.3); }
+  .btn-unlock:active { transform:translateY(0); }
+
+  .hint {
+    margin-top:20px; text-align:center;
+    font-family:'DM Mono',monospace; font-size:10px;
+    letter-spacing:2px; text-transform:uppercase; color:var(--muted);
+  }
+  .hint span { color:var(--gold); }
+
+  .demo-creds {
+    margin-top:14px; padding:12px;
+    background:rgba(255,255,255,0.02); border:1px solid var(--border);
+    border-radius:4px;
+  }
+  .demo-creds p {
+    font-family:'DM Mono',monospace; font-size:10px;
+    letter-spacing:1px; color:var(--muted); line-height:1.9;
+  }
+  .demo-creds span { color:var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="lock-wrap">
+  <div class="lock-icon">
+    <span class="globe">⚖️</span>
+    <span class="eyebrow">Global Legal Encyclopedia</span>
+  </div>
+
+  <h1>Laws of <i>the World</i></h1>
+  <p class="subtitle">Enter your credentials to access the database</p>
+
+  <div class="card">
+    {% if error %}
+    <div class="error-msg">⚠ {{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/">
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn-unlock">🔓 &nbsp; Unlock Access</button>
+    </form>
+
+    <div class="demo-creds">
+      <p>
+        Demo — Admin: &nbsp;<span>admin</span> / <span>laws2025</span><br>
+        Demo — Guest: &nbsp;<span>guest</span> / <span>guest123</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="hint">195 Countries &nbsp;·&nbsp; <span>AI Powered</span> &nbsp;·&nbsp; Emergency Numbers</div>
+</div>
+
+</body>
+</html>

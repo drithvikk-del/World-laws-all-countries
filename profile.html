@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile — Laws of the World</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14; --surface: #13161d; --card: #181c25;
+    --border: rgba(255,255,255,0.07); --text: #e8e2d5;
+    --muted: #6b7280; --gold: #f0b429; --blue: #3b82f6;
+    --red: #ef4444; --teal: #14b8a6; --green: #22c55e;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Libre Baskerville',serif; min-height:100vh; overflow-x:hidden; }
+  body::after {
+    content:''; position:fixed; inset:0;
+    background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+    pointer-events:none; z-index:999;
+  }
+
+  /* NAV */
+  nav {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 32px; background:rgba(13,15,20,0.95);
+    border-bottom:1px solid var(--border);
+    position:sticky; top:0; z-index:200; backdrop-filter:blur(12px);
+  }
+  .nav-brand { font-family:'DM Serif Display',serif; font-size:20px; color:var(--text); text-decoration:none; }
+  .nav-brand i { color:var(--gold); font-style:italic; }
+  .nav-links { display:flex; align-items:center; gap:24px; }
+  .nav-links a { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--gold); }
+  .nav-links a.active { color:var(--gold); }
+  .nav-avatar {
+    width:32px; height:32px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold),#c0872a);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'DM Mono',monospace; font-size:13px; font-weight:500;
+    color:#000; text-decoration:none; flex-shrink:0; transition:transform 0.2s;
+  }
+  .nav-avatar:hover { transform:scale(1.1); }
+
+  /* PAGE */
+  .page { max-width:820px; margin:0 auto; padding:48px 28px 80px; }
+
+  .page-eyebrow {
+    font-family:'DM Mono',monospace; font-size:10px; letter-spacing:5px;
+    text-transform:uppercase; color:var(--gold); margin-bottom:10px;
+    opacity:0; animation:rise 0.6s ease forwards 0.1s;
+  }
+  .page-title {
+    font-family:'DM Serif Display',serif; font-size:42px; font-weight:400;
+    color:var(--text); margin-bottom:40px;
+    opacity:0; animation:rise 0.7s ease forwards 0.2s;
+  }
+  .page-title i { color:var(--gold); font-style:italic; }
+  @keyframes rise { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+  /* PROFILE HERO */
+  .profile-hero {
+    background:var(--card); border:1px solid var(--border); border-radius:8px;
+    padding:36px; display:flex; align-items:center; gap:28px;
+    margin-bottom:28px;
+    opacity:0; animation:rise 0.7s ease forwards 0.3s;
+  }
+  .avatar-large {
+    width:80px; height:80px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(135deg,var(--gold),#c0872a);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'DM Serif Display',serif; font-size:36px; color:#000;
+  }
+  .profile-info h2 { font-family:'DM Serif Display',serif; font-size:28px; font-weight:400; color:var(--text); margin-bottom:4px; }
+  .profile-username { font-family:'DM Mono',monospace; font-size:12px; letter-spacing:2px; color:var(--muted); margin-bottom:10px; }
+  .role-badge {
+    display:inline-block; font-family:'DM Mono',monospace; font-size:9px;
+    letter-spacing:3px; text-transform:uppercase; padding:4px 12px;
+    border-radius:20px; border:1px solid rgba(240,180,41,0.3);
+    background:rgba(240,180,41,0.08); color:var(--gold);
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--border); border:1px solid var(--border); border-radius:8px;
+    overflow:hidden; margin-bottom:28px;
+    opacity:0; animation:rise 0.7s ease forwards 0.4s;
+  }
+  .stat-box { background:var(--card); padding:24px 20px; text-align:center; }
+  .stat-box .num { font-family:'DM Mono',monospace; font-size:32px; color:var(--gold); display:block; margin-bottom:4px; }
+  .stat-box .lbl { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+
+  /* INFO GRID */
+  .info-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:16px;
+    margin-bottom:28px;
+    opacity:0; animation:rise 0.7s ease forwards 0.5s;
+  }
+  .info-card {
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    padding:20px 22px;
+  }
+  .info-card h3 { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+  .info-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--border); }
+  .info-row:last-child { border-bottom:none; }
+  .info-key { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--muted); }
+  .info-val { font-family:'DM Mono',monospace; font-size:12px; color:var(--text); text-align:right; }
+  .info-val.green { color:var(--green); }
+  .info-val.gold { color:var(--gold); }
+  .info-val.blue { color:var(--blue); }
+
+  /* QUICK LINKS */
+  .quick-links {
+    background:var(--card); border:1px solid var(--border); border-radius:6px;
+    overflow:hidden; margin-bottom:28px;
+    opacity:0; animation:rise 0.7s ease forwards 0.55s;
+  }
+  .ql-header { padding:16px 22px; border-bottom:1px solid var(--border); font-family:'DM Mono',monospace; font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); }
+  .ql-item {
+    display:flex; align-items:center; gap:14px;
+    padding:16px 22px; border-bottom:1px solid var(--border);
+    text-decoration:none; transition:background 0.18s; cursor:pointer;
+  }
+  .ql-item:last-child { border-bottom:none; }
+  .ql-item:hover { background:rgba(255,255,255,0.03); }
+  .ql-icon { font-size:18px; width:24px; text-align:center; }
+  .ql-text { flex:1; }
+  .ql-label { font-family:'DM Mono',monospace; font-size:12px; color:var(--text); display:block; margin-bottom:2px; }
+  .ql-sub { font-size:12px; color:var(--muted); }
+  .ql-arrow { color:var(--muted); font-size:16px; }
+
+  /* LOGOUT BUTTON */
+  .btn-logout {
+    display:inline-block; width:100%; text-align:center;
+    padding:14px; background:rgba(239,68,68,0.08);
+    border:1px solid rgba(239,68,68,0.25); border-radius:6px;
+    font-family:'DM Mono',monospace; font-size:11px; letter-spacing:3px;
+    text-transform:uppercase; color:#f87171; text-decoration:none;
+    cursor:pointer; transition:all 0.2s;
+    opacity:0; animation:rise 0.7s ease forwards 0.65s;
+  }
+  .btn-logout:hover { background:rgba(239,68,68,0.15); border-color:rgba(239,68,68,0.4); }
+
+  @media(max-width:600px) {
+    .profile-hero { flex-direction:column; text-align:center; }
+    .info-grid { grid-template-columns:1fr; }
+    .stats-row { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/index" class="nav-brand">⚖ Laws of <i>the World</i></a>
+  <div class="nav-links">
+    <a href="/index">Home</a>
+    <a href="/profile" class="active">Profile</a>
+    <a href="/logout">Logout</a>
+    <a href="/profile" class="nav-avatar">{{ name[0] | upper }}</a>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="page-eyebrow">👤 User Account</div>
+  <h1 class="page-title">Your <i>Profile</i></h1>
+
+  <!-- HERO -->
+  <div class="profile-hero">
+    <div class="avatar-large">{{ name[0] | upper }}</div>
+    <div class="profile-info">
+      <h2>{{ name }}</h2>
+      <div class="profile-username">@{{ username }}</div>
+      <span class="role-badge">{{ role }}</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="num">195</span>
+      <span class="lbl">Countries Available</span>
+    </div>
+    <div class="stat-box">
+      <span class="num">8</span>
+      <span class="lbl">Regions</span>
+    </div>
+    <div class="stat-box">
+      <span class="num">AI</span>
+      <span class="lbl">Powered Details</span>
+    </div>
+  </div>
+
+  <!-- INFO GRID -->
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Account Info</h3>
+      <div class="info-row">
+        <span class="info-key">Username</span>
+        <span class="info-val gold">{{ username }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Full Name</span>
+        <span class="info-val">{{ name }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Role</span>
+        <span class="info-val blue">{{ role }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Member Since</span>
+        <span class="info-val">{{ joined }}</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>App Status</h3>
+      <div class="info-row">
+        <span class="info-key">Access Level</span>
+        <span class="info-val green">✓ Full Access</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">AI Engine</span>
+        <span class="info-val green">✓ Active</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Emergency DB</span>
+        <span class="info-val green">✓ 195 Countries</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Session</span>
+        <span class="info-val green">✓ Authenticated</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="quick-links">
+    <div class="ql-header">Quick Navigation</div>
+    <a href="/index" class="ql-item">
+      <span class="ql-icon">🌍</span>
+      <div class="ql-text">
+        <span class="ql-label">Browse All Countries</span>
+        <span class="ql-sub">195 countries with laws, rules & emergency numbers</span>
+      </div>
+      <span class="ql-arrow">›</span>
+    </a>
+    <a href="/index?region=Africa" class="ql-item">
+      <span class="ql-icon">🌍</span>
+      <div class="ql-text">
+        <span class="ql-label">Africa</span>
+        <span class="ql-sub">54 countries — diverse legal landscapes</span>
+      </div>
+      <span class="ql-arrow">›</span>
+    </a>
+    <a href="/index?region=Asia" class="ql-item">
+      <span class="ql-icon">🌏</span>
+      <div class="ql-text">
+        <span class="ql-label">Asia</span>
+        <span class="ql-sub">43 countries — from strict theocracies to tech democracies</span>
+      </div>
+      <span class="ql-arrow">›</span>
+    </a>
+    <a href="/index?region=Europe" class="ql-item">
+      <span class="ql-icon">🏛</span>
+      <div class="ql-text">
+        <span class="ql-label">Europe</span>
+        <span class="ql-sub">47 countries — rich legal tradition and quirky laws</span>
+      </div>
+      <span class="ql-arrow">›</span>
+    </a>
+    <a href="/index?sev=strict" class="ql-item">
+      <span class="ql-icon">🔴</span>
+      <div class="ql-text">
+        <span class="ql-label">Strict Laws Only</span>
+        <span class="ql-sub">Countries with the most severe legal restrictions</span>
+      </div>
+      <span class="ql-arrow">›</span>
+    </a>
+    <a href="/index?sev=unusual" class="ql-item">
+      <span class="ql-icon">🩵</span>
+      <div class="ql-text">
+        <span class="ql-label">Unusual Laws</span>
+        <span class="ql-sub">Bizarre, quirky, and unexpected legislation worldwide</span>
+      </div>
+      <span class="ql-arrow">›</span>
+    </a>
+  </div>
+
+  <!-- LOGOUT -->
+  <a href="/logout" class="btn-logout">🔒 &nbsp; Sign Out</a>
+</div>
+
+</body>
+</html>
